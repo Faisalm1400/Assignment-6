@@ -98,8 +98,8 @@ const loadThumbnails = (thumbnails) => {
     petLikedContainer.append(likedContainer);
 }
 
-// load modal
-const loadModal = () => {
+// load adopt modal
+const loadModal = (id) => {
     const modal = document.getElementById("adoptModal");
     const countElement = document.getElementById("countDown");
     let count = 3;
@@ -116,6 +116,11 @@ const loadModal = () => {
             clearInterval(interval);
             modal.close();
             countElement.textContent = 3;
+            const btnAdopt = document.getElementById(`btn-adopt-${id}`);
+            // console.log(btnAdopt);
+            btnAdopt.innerText = "Adopted";
+            // btnAdopt.classList.add("disabled");
+            btnAdopt.setAttribute('disabled', '');
         }
     }, 1000);
 }
@@ -168,6 +173,7 @@ const displayPets = (pets) => {
     const petContainer = document.getElementById("pets");
     petContainer.innerHTML = "";
 
+
     if (pets.length == 0) {
         petContainer.classList.remove("grid");
         petContainer.innerHTML = `
@@ -182,9 +188,9 @@ const displayPets = (pets) => {
         petContainer.classList.add("grid");
     }
     pets.forEach((pet) => {
-        // console.log(pet);
+        console.log(pet);
         const card = document.createElement("div");
-        card.classList = "card border bg-gradient-to-b from-orange-100 to-amber-200";
+        card.classList = "card border border-neutral-300 bg-gradient-to-b from-white to-[#B4E380]";
         card.innerHTML = `
     <figure class="pt-3 px-3">
         <img
@@ -200,7 +206,7 @@ const displayPets = (pets) => {
         <hr class="border-emerald-600">
         <div class="py-3 flex justify-evenly">
             <button onclick="loadThumbnails('${pet.image}')" class="btn bg-green-200 border-none text-emerald-800"><i class="fa-regular fa-thumbs-up"></i></button>
-            <button onclick="loadModal()" class="btn text-emerald-800 bg-green-200 border-none">Adopt</button>
+            <button onclick="loadModal('${pet.petId}')" id="btn-adopt-${pet.petId}" class="btn text-emerald-800 bg-green-200 border-none">Adopt</button>
             <button onclick="loadDetails(${pet.petId})" class="btn text-emerald-800 bg-green-200 border-none">Details</button>
         </div>
     </div>
