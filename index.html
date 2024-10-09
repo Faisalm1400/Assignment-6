@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pet Adoption</title>
+
+    <!-- daisyui cdn -->
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@4.12.12/dist/full.min.css" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- scripts -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        clifford: '#da373d',
+                        'btn-primary': '#0E7A81',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <script src="https://kit.fontawesome.com/95b99ca701.js" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+    <header class="sticky top-0  bg-gradient-to-r from-emerald-200 to-emerald-500 z-10">
+        <!-- navbar -->
+        <nav class="md:px-5 lg:px-20">
+            <div class="navbar">
+                <div class="navbar-start">
+                    <div class="dropdown">
+                        <div tabindex="0" role="button" class="btn btn-ghost lg:hidden">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
+                                stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M4 6h16M4 12h8m-8 6h16" />
+                            </svg>
+                        </div>
+                        <ul tabindex="0"
+                            class="menu menu-sm dropdown-content bg-base-100 rounded-box z-[1] mt-3 w-52 p-2 shadow">
+                            <li><a>Home</a></li>
+                            <li><a>Shop</a></li>
+                            <li><a>Contact</a></li>
+                        </ul>
+                    </div>
+                    <a class="btn btn-ghost text-xl"><span class="w-4"><img src="assets/images/logo.webp"
+                                alt=""></span><span class="text-amber-500 font-bold">Peddy</span></a>
+                </div>
+                <div class="navbar-center hidden lg:flex">
+                    <ul class="menu menu-horizontal px-1 font-semibold text-gray-50">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a>Shop</a></li>
+                        <li><a>Contact</a></li>
+                    </ul>
+                </div>
+                <div class="navbar-end">
+                    <div class="dropdown dropdown-end">
+                        <div tabindex="0" role="button" class="btn btn-ghost btn-circle avatar">
+                            <div class="w-10 rounded-full">
+                                <img alt="Tailwind CSS Navbar component"
+                                    src="assets/images/profile.jpg" />
+                            </div>
+                        </div>
+                        <ul tabindex="0"
+                            class="menu menu-sm dropdown-content bg-base-100 rounded-box z-[1] mt-3 w-52 p-2 shadow">
+                            <li><a>Profile</a></li>
+                            <li><a>Settings</a></li>
+                            <li><a>Logout</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <main>
+        <!-- banner section -->
+        <section>
+            <div class="hero min-h-screen">
+                <div class="hero-content text-center">
+                    <div class="max-w-md">
+                        <h5 class="text-base pb-4 text-neutral-400 font-bold">Bringing Families Together ❤️‍🔥</h5>
+                        <h1 class="text-4xl font-bold text-green-700">Your Path to Adoption Starts Here</h1>
+                        <p class="py-6 text-emerald-800">
+                            It is a long established fact that a reader will be distracted by the readable content
+                            of a page when looking at its layout.
+                        </p>
+                        <button class="btn bg-btn-primary text-white"><a href="#adopt-friend">View More</a></button>
+                        <div class="pt-5">
+                            <img src="assets/images/pet.webp" alt="">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- adopt friend section -->
+        <section id="adopt-friend">
+            <div class="text-center py-3 px-32">
+                <h1 class="text-4xl pb-3">Adopt Your Best Friend</h1>
+                <p class="">It is a long established fact that a reader will be distracted by the readable content of a
+                    page when looking at its layout inkdmvn.</p>
+            </div>
+            <div>
+                <div id="categories" class="py-3 grid grid-cols-2 lg:grid-cols-4 gap-3 px-10 lg:px-14 font-bold"></div>
+
+            </div>
+            <div class="flex justify-between py-3 px-5 md:px-10 lg:px-20">
+                <h4 class="text-xl font-bold">Best Deal For you</h4>
+                <button id="btn-sorting" onclick="loadSortItems()" class="btn bg-btn-primary text-white">Sort by
+                    Price</button>
+            </div>
+        </section>
+
+        <!-- pets card section -->
+        <section class="flex max-sm:flex-col gap-5 md:px-10 lg:px-20 p-10 bg-gradient-to-b from-white to-emerald-800">
+            
+            <div id="pets-container" class="bg-none md:w-5/6 sm:w-20 rounded-lg">
+
+                <!-- loading -->
+
+                <div id="loading-bar" class="flex flex-col  mx-auto hidden justify-center items-center">
+                    <img src="assets/images/logo.webp" alt="" class="relative lg:top-20">
+                    <span class="loading loading-spinner text-amber-500 w-36"></span>
+                    <!-- <img src="assets/images/icons8-loading.gif" alt="" class="w-36"> -->
+                </div>
+
+                <div id="pets" class="w-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 py-2 pt-0 h-auto">
+                </div>
+            </div>
+            <div id="pet-liked"
+                class="grid grid-cols-1 md:grid-cols-2 sm:min-w-40 sm:max-w-40: md:w-3/12 min-h-screen border bg-white rounded-2xl p-3 grid-flow-row auto-rows-max gap-2">
+            </div>
+        </section>
+    </main>
+
+    <!-- adopt modal -->
+    <button class="btn hidden" onclick="adoptModal.showModal()">open modal</button>
+    <dialog id="adoptModal" class="modal modal-middle sm:modal-middle">
+        <div class="modal-box items-center">
+            <div class="flex flex-col items-center">
+                <img src="assets/images/icons8-handshake-64.png" alt="" class="w-20">
+                <h3 class="text-3xl font-bold">Congrates</h3>
+                <p class="py-4">Adoption Process is Start For Your Pet</p>
+                <div id="adoptModal" class="modal-action">
+                    <form method="dialog">
+                        <!-- <span id="countDown" class="countdown font-mono text-6xl">
+                            <span style="--value:3;"></span>
+                        </span> -->
+                        <div id="adoptModal">
+                            <p id="countDown" class="countdown font-mono text-6xl">3</p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </dialog>
+
+    <!-- Details modal -->
+    <button class="btn hidden" onclick="customModal.showModal()">open modal</button>
+    <dialog id="customModal" class="modal modal-bottom sm:modal-middle">
+        <div class="modal-box">
+            <div id="modal-content">
+
+            </div>
+            <div class="pt-2">
+                <form method="dialog">
+                    <!-- if there is a button in form, it will close the modal -->
+                    <button class="btn w-full bg-emerald-200">Close</button>
+                </form>
+            </div>
+        </div>
+    </dialog>
+    <footer class="footer bg-emerald-950 text-neutral-content py-5 px-5 md:px-10 lg:px-20 gap-10">
+        <aside>
+            <div class="flex gap-2 items-center">
+                <img src="assets/images/logo.webp" alt="" class="h-5"><span
+                    class="text-2xl font-bold text-white">Peddy</span>
+            </div>
+
+            <!-- contact info -->
+            <div class="flex flex-col gap-2 py-3">
+                <p>
+                    Location: av. Washington 165, NY CA 54003
+                </p>
+                <p>
+                    Phone: +31 85 964 47 25
+                </p>
+                <p>
+                    Email: info@yourdomain.com
+                </p>
+                <p>
+                    Openings hours: 9.00 AM - 5.00 PM
+                </p>
+            </div>
+
+            <!-- social icons -->
+            <nav>
+                <div class="grid grid-flow-col gap-4">
+                    <a>
+                        <i class="fa-brands fa-facebook"></i>
+                    </a>
+                    <a>
+                        <i class="fa-brands fa-x-twitter"></i>
+                    </a>
+                    <a>
+                        <i class="fa-brands fa-youtube"></i>
+                    </a>
+                    <a>
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+                </div>
+            </nav>
+        </aside>
+        <nav>
+            <h6 class="text-white text-xl font-semibold">Useful Links</h6>
+            <a class="link link-hover" href="index.html">Home</a>
+            <a class="link link-hover">About Us</a>
+            <a class="link link-hover">Animals</a>
+            <a class="link link-hover">Foundation</a>
+            <a class="link link-hover">Contact</a>
+        </nav>
+
+        <form>
+            <h6 class="text-white text-xl font-semibold">Drop a Message</h6>
+            <fieldset class="form-control w-80 gap-2 pt-3">
+                <div>
+                    <input type="text" placeholder="Enter your email"
+                        class="input input-bordered join-item bg-emerald-900" />
+                </div>
+                <div>
+                    <button class="btn bg-btn-primary border-none text-white w-52">Subscribe</button>
+                </div>
+            </fieldset>
+        </form>
+    </footer>
+
+    <script src="scripts/adopt.js"></script>
+</body>
+
+</html>
