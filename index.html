@@ -27,9 +27,21 @@
     <script src="https://kit.fontawesome.com/95b99ca701.js" crossorigin="anonymous"></script>
     <link rel="stylesheet" href="style.css">
 
+    <!-- google font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..900;1,300..900&display=swap"
+        rel="stylesheet">
+
+    <style>
+        .rubik-normal {
+            font-family: "Rubik", sans-serif;
+        }
+    </style>
+
 </head>
 
-<body>
+<body class="rubik-normal">
     <header class="sticky top-0  bg-gradient-to-r from-emerald-200 to-emerald-500 z-10">
         <!-- navbar -->
         <nav class="md:px-5 lg:px-20">
@@ -51,7 +63,7 @@
                         </ul>
                     </div>
                     <a class="btn btn-ghost text-xl"><span class="w-4"><img src="assets/images/logo.webp"
-                                alt=""></span><span class="text-amber-500 font-bold">Peddy</span></a>
+                                alt=""></span><span class="text-[#C40C0C] font-bold">Peddy</span></a>
                 </div>
 
                 <!-- nav btns -->
@@ -68,8 +80,7 @@
                     <div class="dropdown dropdown-end">
                         <div tabindex="0" role="button" class="btn btn-ghost btn-circle avatar">
                             <div class="w-10 rounded-full">
-                                <img alt="Tailwind CSS Navbar component"
-                                    src="assets/images/profile.jpg" />
+                                <img alt="Tailwind CSS Navbar component" src="assets/images/profile.jpg" />
                             </div>
                         </div>
                         <ul tabindex="0"
@@ -90,12 +101,13 @@
                 <div class="hero-content text-center">
                     <div class="max-w-md">
                         <h5 class="text-base pb-4 text-neutral-400 font-bold">Bringing Families Together ❤️‍🔥</h5>
-                        <h1 class="text-4xl font-bold text-green-700">Your Path to Adoption Starts Here</h1>
-                        <p class="py-6 text-emerald-800">
+                        <h1 class="text-4xl font-bold text-[#FF6500]">Your Path to Adoption Starts Here</h1>
+                        <p class="py-6 text-[#FFC100]">
                             It is a long established fact that a reader will be distracted by the readable content
                             of a page when looking at its layout.
                         </p>
-                        <button class="btn bg-btn-primary text-white disable"><a href="#adopt-friend">View More</a></button>
+                        <button class="btn bg-btn-primary text-white disable"><a href="#adopt-friend">View
+                                More</a></button>
                         <div class="pt-5">
                             <img src="assets/images/pet.png" alt="">
                         </div>
@@ -107,8 +119,9 @@
         <!-- adopt friend section -->
         <section id="adopt-friend" class="bg-gradient-to-b from-amber-50 to-white">
             <div class="text-center py-3 px-32">
-                <h1 class="text-4xl pb-3">Adopt Your Best Friend</h1>
-                <p class="">It is a long established fact that a reader will be distracted by the readable content of a
+                <h1 class="text-4xl pb-3 text-[#FF6500] font-semibold">Adopt Your Best Friend</h1>
+                <p class="py-6 text-[#FFC100]">It is a long established fact that a reader will be distracted by the
+                    readable content of a
                     page when looking at its layout.</p>
             </div>
 
@@ -128,7 +141,7 @@
 
         <!-- pets card section -->
         <section class="flex max-sm:flex-col gap-5 md:px-10 lg:px-20 p-10 bg-gradient-to-b from-white to-[#88D66C]">
-            
+
             <!-- pets and loading container -->
             <div id="pets-container" class="bg-none md:w-5/6 sm:w-20 rounded-lg">
 
@@ -191,14 +204,14 @@
 
     <!-- footer -->
     <footer class="footer bg-[#73BBA3] text-neutral-content py-5 px-5 md:px-10 lg:px-20 gap-10">
-        <aside>
+        <aside class="max-sm:flex max-sm:flex-col max-sm:justify-center max-sm:items-center max-sm:mx-auto text-white">
             <div class="flex gap-2 items-center">
                 <img src="assets/images/logo.webp" alt="" class="h-5"><span
                     class="text-2xl font-bold text-white">Peddy</span>
             </div>
 
             <!-- contact info -->
-            <div class="flex flex-col gap-2 py-3">
+            <div class="max-sm:flex max-sm:flex-col max-sm:text-center max-sm:gap-3">
                 <p>
                     Location: av. Washington 165, NY CA 54003
                 </p>
@@ -231,8 +244,8 @@
                 </div>
             </nav>
         </aside>
-        <nav>
-            <h6 class="text-white text-xl font-semibold">Useful Links</h6>
+        <nav class="max-sm:flex max-sm:flex-col max-sm:items-center max-sm:mx-auto text-white">
+            <h6 class="text-xl font-semibold">Useful Links</h6>
             <a class="link link-hover" href="index.html">Home</a>
             <a class="link link-hover">About Us</a>
             <a class="link link-hover">Animals</a>
@@ -240,9 +253,9 @@
             <a class="link link-hover">Contact</a>
         </nav>
 
-        <form>
+        <form class="flex flex-col items-center mx-auto">
             <h6 class="text-white text-xl font-semibold">Drop a Message</h6>
-            <fieldset class="form-control w-80 gap-2 pt-3">
+            <fieldset class="form-control w-80 gap-2 pt-3 items-center">
                 <div>
                     <input type="text" placeholder="Enter your email"
                         class="input input-bordered join-item bg-[#b5dccf]" />

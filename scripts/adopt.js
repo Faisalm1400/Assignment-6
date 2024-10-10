@@ -28,7 +28,7 @@ const loadAllPets = () => {
         .then(res => res.json())
         .then(data => displayPets(data.pets))
         .catch(error => console.log(error))
-    }, 2000)
+    }, 4000)
 }
 
 // load pets and loading
@@ -147,17 +147,17 @@ const displayDetails = (details) => {
     </div>
     <div class="grid">
         <div>
-            <h2 class="card-title">${details.pet_name}</h2>
+            <h2 class="card-title font-bold text-[#8C3061]">${details.pet_name}</h2>
         </div>
         <div class="grid grid-cols-2 gap-1">
-            <p class="flex items-center gap-1"><img src="assets/images/icons8-grid-2-24.png" alt="" class="h-4"> <span>Breed: ${details.breed}</span></p>
-            <p><i class="fa-regular fa-calendar"></i> Birth: ${details.birth}</p>
-            <p><i class="fa-solid fa-mercury"></i> Gender: ${details.gender}</p>
-            <p class="pb-3"><i class="fa-solid fa-dollar-sign"></i> Price: ${details.price}$</p>
+            <p class="flex items-center gap-1"><img src="assets/images/icons8-grid-2-24.png" alt="" class="h-4"> <span class="text-[#C40C0C] font-semibold">Breed:</span><span class="text-[#FF6500] font-semibold"> ${details.breed}</span></p>
+            <p><i class="fa-regular fa-calendar"></i><span class="text-[#C40C0C] font-semibold"> Birth:</span><span class="text-[#FF6500] font-semibold"> ${details.birth}</span></p>
+            <p><i class="fa-solid fa-mercury"></i><span class="text-[#C40C0C] font-semibold"> Gender:</span><span class="text-[#FF6500] font-semibold"> ${details.gender}</span></p>
+            <p class="pb-3"><i class="fa-solid fa-dollar-sign"></i><span class="text-[#C40C0C] font-semibold"> Price:</span><span class="text-[#FF6500] font-semibold"> ${details.price}$</span></p>
         </div>
     </div>
     <hr class="border-emerald-600">
-    <h5 class="text-base font-semibold">
+    <h5 class="text-base font-bold text-[#2C4E80]">
         Details Information
     </h5>
     <p class="md:pt-1 text-xs">
@@ -198,16 +198,16 @@ const displayPets = (pets) => {
       alt="Shoes" class="rounded-lg" />
     </figure>
     <div class="px-5 py-2">
-        <h2 class="card-title">${pet.pet_name}</h2>
-        <p class="flex items-center gap-1"><img src="assets/images/icons8-grid-2-24.png" alt="" class="h-4"> <span>Breed: <span class="text-green-800">${pet.breed}</span></span></p>
-        <p><i class="fa-regular fa-calendar"></i> Birth: ${pet.birth}</p>
-        <p><i class="fa-solid fa-mercury"></i> Gender: ${pet.gender}</p>
-        <p class="pb-3"><i class="fa-solid fa-dollar-sign"></i> Price: ${pet.price}$</p>
+        <h2 class="card-title font-bold text-[#2C4E80]">${pet.pet_name}</h2>
+        <p class="flex items-center gap-1 text-[#C40C0C] font-semibold"><img src="assets/images/icons8-grid-2-24.png" alt="" class="h-4"> <span>Breed: <span class="text-[#FF6500]">${pet.breed}</span></span></p>
+        <p><i class="fa-regular fa-calendar"></i><span class="items-center gap-1 text-[#C40C0C] font-semibold"> Birth:</span> <span class="text-[#FF6500] font-semibold">${pet.birth}</span></p>
+        <p><i class="fa-solid fa-mercury"></i><span class="items-center gap-1 text-[#C40C0C] font-semibold"> Gender:</span> <span class="text-[#FF6500] font-semibold">${pet.gender}</span></p>
+        <p class="pb-3"><i class="fa-solid fa-dollar-sign"></i><span class="items-center gap-1 text-[#C40C0C] font-semibold"> Price:</span> <span class="text-[#FF6500] font-semibold">${pet.price}$</span></p>
         <hr class="border-emerald-600">
         <div class="py-3 flex justify-evenly">
-            <button onclick="loadThumbnails('${pet.image}')" class="btn bg-green-200 border-none text-emerald-800"><i class="fa-regular fa-thumbs-up"></i></button>
-            <button onclick="loadModal('${pet.petId}')" id="btn-adopt-${pet.petId}" class="btn text-emerald-800 bg-green-200 border-none">Adopt</button>
-            <button onclick="loadDetails(${pet.petId})" class="btn text-emerald-800 bg-green-200 border-none">Details</button>
+            <button onclick="loadThumbnails('${pet.image}')" class="btn bg-green-200 border-none text-black"><i class="fa-regular fa-thumbs-up"></i></button>
+            <button onclick="loadModal('${pet.petId}')" id="btn-adopt-${pet.petId}" class="btn text-black bg-green-200 border-none">Adopt</button>
+            <button onclick="loadDetails(${pet.petId})" class="btn text-black bg-green-200 border-none">Details</button>
         </div>
     </div>
     

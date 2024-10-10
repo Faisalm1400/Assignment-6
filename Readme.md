@@ -11,8 +11,8 @@
 - Pet Listings: Detailed profiles for each pet, including photos, descriptions, gender and price information.
 - Sorting and Filters: Sorting pets by price and filter pets by category.
 - Favorites: Save favorite pets by liking them.
-- Adoption.
-- View Details.
+- Adopt Pets.
+- View Pet Details.
 
 ### 4. **ES6 features used.**
 
