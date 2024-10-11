@@ -150,10 +150,10 @@ const displayDetails = (details) => {
             <h2 class="card-title font-bold text-[#8C3061]">${details.pet_name}</h2>
         </div>
         <div class="grid grid-cols-2 gap-1">
-            <p class="flex items-center gap-1"><img src="assets/images/icons8-grid-2-24.png" alt="" class="h-4"> <span class="text-[#C40C0C] font-semibold">Breed:</span><span class="text-[#FF6500] font-semibold"> ${details.breed}</span></p>
-            <p><i class="fa-regular fa-calendar"></i><span class="text-[#C40C0C] font-semibold"> Birth:</span><span class="text-[#FF6500] font-semibold"> ${details.birth}</span></p>
-            <p><i class="fa-solid fa-mercury"></i><span class="text-[#C40C0C] font-semibold"> Gender:</span><span class="text-[#FF6500] font-semibold"> ${details.gender}</span></p>
-            <p class="pb-3"><i class="fa-solid fa-dollar-sign"></i><span class="text-[#C40C0C] font-semibold"> Price:</span><span class="text-[#FF6500] font-semibold"> ${details.price}$</span></p>
+            <p class="flex items-center gap-1"><img src="assets/images/icons8-grid-2-24.png" alt="" class="h-4"> <span class="text-[#C40C0C] font-semibold">Breed:</span><span class="font-semibold"> ${details.breed}</span></p>
+            <p><i class="fa-regular fa-calendar"></i><span class="text-[#C40C0C] font-semibold"> Birth:</span><span class="font-semibold"> ${details.birth}</span></p>
+            <p><i class="fa-solid fa-mercury"></i><span class="text-[#C40C0C] font-semibold"> Gender:</span><span class="font-semibold"> ${details.gender}</span></p>
+            <p class="pb-3"><i class="fa-solid fa-dollar-sign"></i><span class="text-[#C40C0C] font-semibold"> Price:</span><span class="font-semibold"> ${details.price}$</span></p>
         </div>
     </div>
     <hr class="border-emerald-600">
@@ -199,10 +199,10 @@ const displayPets = (pets) => {
     </figure>
     <div class="px-5 py-2">
         <h2 class="card-title font-bold text-[#2C4E80]">${pet.pet_name}</h2>
-        <p class="flex items-center gap-1 text-[#C40C0C] font-semibold"><img src="assets/images/icons8-grid-2-24.png" alt="" class="h-4"> <span>Breed: <span class="text-[#FF6500]">${pet.breed}</span></span></p>
-        <p><i class="fa-regular fa-calendar"></i><span class="items-center gap-1 text-[#C40C0C] font-semibold"> Birth:</span> <span class="text-[#FF6500] font-semibold">${pet.birth}</span></p>
-        <p><i class="fa-solid fa-mercury"></i><span class="items-center gap-1 text-[#C40C0C] font-semibold"> Gender:</span> <span class="text-[#FF6500] font-semibold">${pet.gender}</span></p>
-        <p class="pb-3"><i class="fa-solid fa-dollar-sign"></i><span class="items-center gap-1 text-[#C40C0C] font-semibold"> Price:</span> <span class="text-[#FF6500] font-semibold">${pet.price}$</span></p>
+        <p class="flex items-center gap-1 font-semibold"><img src="assets/images/icons8-grid-2-24.png" alt="" class="h-4"> <span class="text-[#C40C0C] ">Breed: </span><span class="font-semibold">${pet.breed}</span></p>
+        <p><i class="fa-regular fa-calendar"></i><span class="items-center gap-1 text-[#C40C0C] font-semibold"> Birth:</span> <span class="font-semibold">${pet.birth}</span></p>
+        <p><i class="fa-solid fa-mercury"></i><span class="items-center gap-1 text-[#C40C0C] font-semibold"> Gender:</span> <span class="font-semibold">${pet.gender}</span></p>
+        <p class="pb-3"><i class="fa-solid fa-dollar-sign"></i><span class="items-center gap-1 text-[#C40C0C] font-semibold"> Price:</span> <span class="font-semibold">${pet.price}$</span></p>
         <hr class="border-emerald-600">
         <div class="py-3 flex justify-evenly">
             <button onclick="loadThumbnails('${pet.image}')" class="btn bg-green-200 border-none text-black"><i class="fa-regular fa-thumbs-up"></i></button>
@@ -223,7 +223,7 @@ const displayCategories = (buttons) => {
         // create button
         const buttonContainer = document.createElement("div");
         // console.log(imageElement);
-        buttonContainer.classList.add("mx-auto")
+        buttonContainer.classList.add("mx-auto", "max-sm:flex", "max-sm:flex-col")
         buttonContainer.innerHTML = `
         <button id="btn-${item.id}" onclick="loadPets('${item.category}', '${item.id}')" class="btn w-40 category-btn bg-green-200 font-bold text-base">
             <img src=${item.category_icon} alt="" class="h-8">${item.category}
